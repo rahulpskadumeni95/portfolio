@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Rahul P S — backend and voice-AI engineer building realtime voice agents at Cheeko AI, and experiential technology at Craftech 360.">
+<link rel="icon" href="data:,">
+<title>Rahul P S — Backend &amp; Voice AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e0d; --bg2:#0e1413; --panel:#111a18; --line:#22302c;
+  --ink:#eef5f1; --muted:#9db3aa; --faint:#6d837a;
+  --mint:#5eead4; --lime:#c6f16d; --amber:#fbbf24;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;font-size:17px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+::selection{background:var(--lime);color:#0a0e0d}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(10,14,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
+.brand small{display:block;color:var(--faint);font-weight:400;font-size:12px;line-height:1.2}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:15px;padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--ink);background:var(--panel)}
+.nav-cta{background:var(--lime);color:#0a0e0d!important;font-weight:600}
+.nav-cta:hover{background:var(--mint)!important}
+@media(max-width:640px){.nav-links a:not(.nav-cta){display:none}.brand small{display:none}}
+
+/* hero */
+.hero{padding:72px 0 56px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 320px at 85% 0%,rgba(94,234,212,.13),transparent 65%),
+  radial-gradient(480px 300px at 0% 30%,rgba(198,241,109,.07),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mint);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--bg2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(52px,9vw,104px);font-weight:800;margin:26px 0 6px}
+h1 .thin{display:block;font-weight:400;color:var(--muted);font-size:.52em;letter-spacing:0}
+.pitch{font-size:clamp(19px,2.6vw,24px);line-height:1.5;max-width:720px;color:#d7e5de;margin:22px 0 0}
+.pitch strong{color:var(--lime);font-weight:600}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;color:var(--muted);font-size:15px}
+.hero-meta span{display:inline-flex;gap:8px;align-items:center}
+.hero-meta svg{color:var(--mint);flex:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:12px 24px;border-radius:999px;
+  text-decoration:none;font-weight:600;font-size:16px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--lime);color:#0a0e0d;border-color:var(--lime)}
+.btn.primary:hover{background:var(--mint);border-color:var(--mint)}
+.btn.ghost:hover{border-color:var(--mint);color:var(--mint)}
+
+/* voice panel */
+.voice{margin-top:52px;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.voice-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.voice-title{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.voice-title b{color:var(--ink);font-weight:500}
+#voiceStatus{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--lime);min-height:20px}
+canvas#wave{display:block;width:100%;height:170px;margin:14px 0 6px;touch-action:pan-y;cursor:crosshair}
+.stages{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.stage{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);color:var(--faint);transition:all .35s}
+.stage.on{color:#0a0e0d;background:var(--mint);border-color:var(--mint);font-weight:500}
+.stage.done{color:var(--mint);border-color:rgba(94,234,212,.45)}
+.arrow{color:var(--faint);font-size:13px}
+.voice-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.chip-btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip-btn:hover{border-color:var(--mint);color:var(--mint)}
+.chip-btn[disabled]{opacity:.5;cursor:wait}
+.voice-note{color:var(--faint);font-size:13.5px;margin:0}
+
+/* sections */
+section{padding:84px 0}
+.sec-head{max-width:760px;margin-bottom:44px}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mint);letter-spacing:.06em;text-transform:uppercase;margin:0 0 14px}
+h2{font-size:clamp(34px,5.4vw,54px);font-weight:700}
+.lede{color:var(--muted);font-size:18.5px;margin:18px 0 0}
+.reveal{transform:translateY(16px);transition:transform .7s ease}
+.reveal.in{transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{transform:none}}
+
+/* cheeko */
+#cheeko{background:var(--bg2);border-block:1px solid var(--line)}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 48px}
+.pipe-step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px;position:relative}
+.pipe-step .n{font-family:"IBM Plex Mono",monospace;color:var(--faint);font-size:12px}
+.pipe-step h3{font-size:19px;margin:8px 0 8px}
+.pipe-step p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0}
+.pipe-step::after{content:"→";position:absolute;right:-15px;top:26px;color:var(--mint);z-index:2;font-size:16px}
+.pipe-step:last-child::after{display:none}
+@media(max-width:900px){.pipe{grid-template-columns:1fr 1fr}.pipe-step::after{display:none}}
+@media(max-width:520px){.pipe{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.card h3{font-size:24px;margin-bottom:12px}
+.card p{color:var(--muted);margin:0 0 14px}
+.card ul{margin:0;padding:0;list-style:none}
+.card li{padding:10px 0;border-top:1px solid var(--line);color:#d7e5de;display:flex;gap:11px}
+.card li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none;margin-top:10px}
+.card li span{color:var(--muted)}
+
+/* skills */
+.skill-rows{border-top:1px solid var(--line)}
+.skill-row{display:grid;grid-template-columns:250px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.skill-row h3{font-size:20px;padding-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:9px 16px;font-size:15px;color:#d7e5de}
+.tag.hot{border-color:rgba(94,234,212,.5);color:var(--mint)}
+@media(max-width:680px){.skill-row{grid-template-columns:1fr;gap:12px}}
+
+/* work */
+#work{background:var(--bg2);border-block:1px solid var(--line)}
+.work-list{display:grid;gap:20px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:grid;grid-template-columns:1fr 300px;gap:34px}
+.work.feature{border-color:rgba(198,241,109,.4);background:linear-gradient(135deg,#14201a,var(--panel) 55%)}
+.work .role{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--lime);margin:0 0 12px}
+.work h3{font-size:clamp(26px,3.6vw,36px);margin-bottom:14px}
+.work p{color:var(--muted);margin:0 0 14px;max-width:620px}
+.work aside{border-left:1px solid var(--line);padding-left:26px}
+.work aside h4{margin:0 0 12px;font-size:13px;font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.work aside ul{margin:0;padding:0;list-style:none;color:#d7e5de;font-size:15px}
+.work aside li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.work aside li:last-child{border-bottom:0}
+@media(max-width:820px){.work{grid-template-columns:1fr;padding:26px}.work aside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}}
+
+/* journey */
+.timeline{border-left:1px solid var(--line);margin-left:8px}
+.t-item{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:28px 0 28px 34px;position:relative;border-bottom:1px solid var(--line)}
+.t-item:last-child{border-bottom:0}
+.t-item::before{content:"";position:absolute;left:-7px;top:38px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--mint)}
+.t-item.now::before{background:var(--lime);border-color:var(--lime)}
+.t-when{color:var(--mint);font-size:14px;padding-top:4px}
+.t-item.now .t-when{color:var(--lime)}
+.t-item h3{font-size:23px;margin-bottom:8px}
+.t-item p{color:var(--muted);margin:0;max-width:640px}
+@media(max-width:640px){.t-item{grid-template-columns:1fr;gap:8px;padding-left:26px}}
+
+#how{background:var(--bg2);border-block:1px solid var(--line)}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.how .num{font-family:"Bricolage Grotesque",sans-serif;font-size:44px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--mint);line-height:1}
+.how h3{font-size:22px;margin:16px 0 10px}
+.how p{color:var(--muted);margin:0}
+
+/* contact */
+footer{padding:96px 0 56px;background:radial-gradient(640px 340px at 50% 0%,rgba(94,234,212,.12),transparent 65%),var(--bg2);border-top:1px solid var(--line);text-align:center}
+footer h2{font-size:clamp(38px,6.5vw,68px);max-width:820px;margin:0 auto}
+footer .lede{max-width:560px;margin:20px auto 0}
+.contact-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:38px}
+.foot-meta{margin-top:64px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--faint);font-size:14px;text-align:left}
+.foot-meta a{color:var(--muted);text-decoration:none;padding:6px 0;display:inline-block;min-height:32px}
+.foot-meta a:hover{color:var(--mint)}
+#copyMsg{color:var(--lime);font-size:14px;min-height:22px;margin:14px 0 0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <img src="data:image/jpeg;base64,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" alt="Portrait of Rahul P S" width="38" height="38">
+      <span>Rahul P S<small>Backend · Voice AI</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#cheeko">Cheeko AI</a>
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <a href="#how">How I work</a>
+      <a class="nav-cta" href="mailto:rahulps995@gmail.com">Email me</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span> Currently building realtime voice agents at Cheeko AI</span>
+    <h1>Rahul P S<span class="thin">backend &amp; voice-AI engineer</span></h1>
+    <p class="pitch">I build the backend that lets software <strong>listen, reason, and speak back</strong> — realtime voice agents at Cheeko AI, engineered so a conversation feels like a conversation, not a loading spinner.</p>
+    <div class="hero-meta">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Kerala / Bengaluru, India</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>LiveKit · Speech-to-text · Text-to-speech</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.3L20 9l-4.2 3.9L17 18.5 12 15.8 7 18.5l1.2-5.6L4 9l5.8-.7z"/></svg>Also: experiential tech at Craftech 360</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:rahulps995@gmail.com">Start a conversation
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="#cheeko">See the Cheeko AI work</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/rahul-p-s" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/rahulpskadumeni95" target="_blank" rel="noopener">GitHub</a>
+    </div>
+
+    <div class="voice" aria-label="Interactive voice pipeline visualisation">
+      <div class="voice-head">
+        <span class="voice-title"><b>THE PIPELINE I BUILD</b> — move your cursor or finger across the waveform</span>
+        <span id="voiceStatus" role="status">idle · waiting for a voice</span>
+      </div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="stages" id="stages">
+        <span class="stage" data-stage="0">capture</span><span class="arrow">→</span>
+        <span class="stage" data-stage="1">speech-to-text</span><span class="arrow">→</span>
+        <span class="stage" data-stage="2">reasoning</span><span class="arrow">→</span>
+        <span class="stage" data-stage="3">text-to-speech</span><span class="arrow">→</span>
+        <span class="stage" data-stage="4">LiveKit transport</span>
+      </div>
+      <div class="voice-actions">
+        <button class="chip-btn" id="simulateBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+          Simulate a conversation turn</button>
+        <button class="chip-btn" id="micBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span id="micLabel">Try it with your voice</span></button>
+        <p class="voice-note" id="micNote">Microphone is optional and stays on your device — nothing is recorded or sent anywhere.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="cheeko">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Main focus — Cheeko AI / Altio</p>
+      <h2>Realtime voice agents, from the backend out</h2>
+      <p class="lede">At Cheeko AI I work on the backend behind realtime voice agents — the unglamorous, decisive layer between a person speaking and an agent answering. Every hop in that chain is a place where latency, reliability, and naturalness are won or lost.</p>
+    </div>
+
+    <div class="pipe reveal" aria-label="Voice pipeline stages">
+      <div class="pipe-step"><span class="n">01</span><h3>Capture</h3><p>Audio arrives as a live stream, not a file. The backend has to keep up with a human mid-sentence — including interruptions.</p></div>
+      <div class="pipe-step"><span class="n">02</span><h3>Speech-to-text</h3><p>Streaming transcription turns speech into text fast enough that the agent can start thinking before the sentence ends.</p></div>
+      <div class="pipe-step"><span class="n">03</span><h3>Reasoning</h3><p>The agent decides what to say and do next. Backend services keep that decision grounded, quick, and consistent.</p></div>
+      <div class="pipe-step"><span class="n">04</span><h3>Text-to-speech</h3><p>The reply is synthesised as speech and streamed out, so the first words land while the rest is still being generated.</p></div>
+      <div class="pipe-step"><span class="n">05</span><h3>LiveKit transport</h3><p>LiveKit carries the realtime audio both ways — the room, the tracks, and the connection quality underneath it all.</p></div>
+    </div>
+
+    <div class="cols">
+      <article class="card reveal">
+        <h3>Voice pipeline engineering</h3>
+        <p>My day-to-day at Cheeko AI is voice-AI development spanning LiveKit and speech-to-text / text-to-speech integration — wiring the stages above into agents that hold a real conversation.</p>
+        <ul>
+          <li><div>Realtime voice agents <span>— backend services behind live, spoken interactions</span></div></li>
+          <li><div>LiveKit integration <span>— realtime audio transport for agent sessions</span></div></li>
+          <li><div>STT / TTS integration <span>— streaming speech in, streaming speech out</span></div></li>
+          <li><div>Latency as a feature <span>— every stage budgeted so replies feel instant</span></div></li>
+        </ul>
+      </article>
+      <article class="card reveal">
+        <h3>Backend reliability &amp; repo health</h3>
+        <p>A voice agent is only as good as the codebase shipping it. A standing part of my work is keeping that codebase healthy — reviewing what's new, what broke, and what needs attention before it reaches a conversation.</p>
+        <ul>
+          <li><div>Daily repo-health work <span>— triaging new items and keeping the backlog honest</span></div></li>
+          <li><div>Pull-request workflow <span>— shipping through reviewed, incremental changes on GitHub</span></div></li>
+          <li><div>Tooling that catches problems early <span>— CodeRabbit reviews, Supabase-backed services, ClickUp tracking</span></div></li>
+          <li><div>Fixes that stay fixed <span>— root causes over patches, especially where voice quality is at stake</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Skills &amp; tooling</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skill-rows reveal">
+      <div class="skill-row">
+        <h3>Voice &amp; realtime</h3>
+        <div class="tags">
+          <span class="tag hot">Realtime voice agents</span><span class="tag hot">LiveKit</span>
+          <span class="tag hot">Speech-to-text</span><span class="tag hot">Text-to-speech</span>
+          <span class="tag">Streaming audio pipelines</span><span class="tag">Conversational AI</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <h3>Backend engineering</h3>
+        <div class="tags">
+          <span class="tag hot">MERN stack</span><span class="tag">MongoDB</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Backend services &amp; APIs</span><span class="tag">Supabase</span>
+          <span class="tag">Repo health &amp; code quality</span><span class="tag">Pull-request review workflow</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <h3>Workflow</h3>
+        <div class="tags">
+          <span class="tag">GitHub</span><span class="tag">CodeRabbit</span><span class="tag">ClickUp</span>
+          <span class="tag">Daily stand-ups &amp; async updates</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <h3>Experiential tech</h3>
+        <div class="tags">
+          <span class="tag">Interactive installations</span><span class="tag">AI photobooths</span>
+          <span class="tag">QR-code entry systems</span><span class="tag">Touchscreen displays</span>
+          <span class="tag">Kinetic installations</span><span class="tag">Interactive games</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">Selected work</p>
+      <h2>Where the work shows up</h2>
+    </div>
+    <div class="work-list">
+      <article class="work feature reveal">
+        <div>
+          <p class="role">CHEEKO AI / ALTIO — BACKEND &amp; VOICE AI</p>
+          <h3>The voice-agent backend</h3>
+          <p>The core of my current work: backend software for realtime voice agents at Cheeko AI, spanning LiveKit transport and speech-to-text / text-to-speech integration. It's the layer that decides whether talking to an AI feels like a phone call or a form submission.</p>
+          <p>Alongside feature work, I run daily repo-health passes and ship through a pull-request workflow — the maintenance discipline that keeps a fast-moving voice product reliable.</p>
+        </div>
+        <aside>
+          <h4>In the stack</h4>
+          <ul><li>LiveKit realtime audio</li><li>Streaming STT &amp; TTS</li><li>Supabase</li><li>GitHub · CodeRabbit · ClickUp</li></ul>
+        </aside>
+      </article>
+
+      <article class="work reveal">
+        <div>
+          <p class="role">CRAFTECH 360 — EXPERIENTIAL TECHNOLOGY</p>
+          <h3>Interactive installations for large corporate events</h3>
+          <p>Craftech 360 is my experiential-tech company, building interactive applications and installations for large corporate events — product launches, ceremonies, and celebrations where the technology has to work flawlessly in front of a crowd, once, live.</p>
+          <p>That means QR-code entry scanning, interactive games, touchscreen displays, kinetic installations, and AI photobooths — software that meets hardware, sensors, and very real event-day pressure.</p>
+        </div>
+        <aside>
+          <h4>Recent concept work</h4>
+          <ul>
+            <li>Voice AI Host for live events</li>
+            <li>Sensor-reactive kinetic LED wall</li>
+            <li>Real-ball sports arena</li>
+            <li>WhatsApp companion passport</li>
+          </ul>
+        </aside>
+      </article>
+
+      <article class="work reveal">
+        <div>
+          <p class="role">FREEZE STUDIO — PLAYABLE DEMO</p>
+          <h3>An AI mini-movie booth where time misbehaves</h3>
+          <p>Freeze Studio is a working demo of an AI mini-movie studio concept: on-device person segmentation separates the guest from the scene, so the background can freeze while you keep moving — or you freeze mid-pose while the world moves around you, bullet-time style.</p>
+          <p>It records a short mini-movie and produces a keepsake — the kind of moment guests queue up for, and take home.</p>
+        </div>
+        <aside>
+          <h4>How it works</h4>
+          <ul>
+            <li>On-device person segmentation</li>
+            <li>Two freeze modes, live camera</li>
+            <li>Mini-movie recording</li>
+            <li>Print &amp; fridge-magnet keepsake</li>
+          </ul>
+        </aside>
+      </article>
+
+      <article class="work reveal">
+        <div>
+          <p class="role">NEXTMOBI — FULL-STACK E-COMMERCE · 2022</p>
+          <h3>A complete store, built end to end</h3>
+          <p>Nextmobi is a full e-commerce web application from my MERN-stack days: product listing, cart, orders and wishlist for shoppers, with Razorpay and PayPal payments, offers and coupons, and a wallet.</p>
+          <p>Behind it sits a full admin side — sales reports and charts, plus product, user, order and category management. It's where I learned to ship a whole product, not just a feature.</p>
+        </div>
+        <aside>
+          <h4>Inside Nextmobi</h4>
+          <ul>
+            <li>Cart, orders &amp; wishlist</li>
+            <li>Razorpay + PayPal payments</li>
+            <li>Offers, coupons &amp; wallet</li>
+            <li>Admin reports &amp; charts</li>
+          </ul>
+        </aside>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">The journey</p>
+      <h2>Self-taught, then live in front of crowds</h2>
+      <p class="lede">I taught myself to build for the web, shipped complete products, took software into physical spaces at events — and now build the backend behind realtime voice agents.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <span class="t-when mono">2021 – 2023</span>
+        <div><h3>Brototype — becoming a MERN developer</h3>
+        <p>Trained at Brototype as a self-taught MERN stack developer, learning by building: databases, APIs, interfaces, and the discipline of finishing what I start.</p></div>
+      </div>
+      <div class="t-item">
+        <span class="t-when mono">2022</span>
+        <div><h3>Nextmobi — a full product, solo</h3>
+        <p>Built a complete e-commerce application end to end — storefront, payments, wallet, and an admin dashboard with sales reporting.</p></div>
+      </div>
+      <div class="t-item">
+        <span class="t-when mono">Craftech 360</span>
+        <div><h3>Software that meets the physical world</h3>
+        <p>Through Craftech 360, my experiential-tech company, the work moved into large corporate events: QR entry systems, interactive games, touchscreen and kinetic installations, AI photobooths — live, in front of crowds.</p></div>
+      </div>
+      <div class="t-item now">
+        <span class="t-when mono">Now</span>
+        <div><h3>Cheeko AI — realtime voice agents</h3>
+        <p>Backend and voice-AI engineering at Cheeko AI / Altio: LiveKit transport, streaming speech-to-text and text-to-speech, and the repo-health discipline that keeps it all reliable.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker">How I work</p>
+      <h2>Software that has to work live</h2>
+      <p class="lede">Whether it's a voice agent mid-conversation or an installation in front of a thousand guests, my work shares one trait: there's no refresh button. That shapes how I build.</p>
+    </div>
+    <div class="how">
+      <article class="card reveal">
+        <div class="num">01</div>
+        <h3>Latency is a feature</h3>
+        <p>In voice AI, a slow reply isn't a minor bug — it's the product failing. I treat every stage of the pipeline as a budget to defend, from capture to transport.</p>
+      </article>
+      <article class="card reveal">
+        <div class="num">02</div>
+        <h3>Health is a daily habit</h3>
+        <p>Repo health, reviewed pull requests, honest backlogs. Small, daily maintenance beats heroic rescues — especially in a codebase that ships to live conversations.</p>
+      </article>
+      <article class="card reveal">
+        <div class="num">03</div>
+        <h3>Prototype it, then prove it</h3>
+        <p>From Freeze Studio to a voice AI host concept, I build playable demos early. A thing people can touch settles arguments that documents can't.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <h2>Let's build something that talks back.</h2>
+    <p class="lede">Voice agents, realtime backends, or an installation your guests will queue for — my inbox is open.</p>
+    <div class="contact-btns">
+      <a class="btn primary" href="mailto:rahulps995@gmail.com">rahulps995@gmail.com</a>
+      <button class="btn ghost" id="copyBtn" type="button">Copy email</button>
+      <a class="btn ghost" href="mailto:rahul@craftech360.com">rahul@craftech360.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/rahul-p-s" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/rahulpskadumeni95" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p id="copyMsg" role="status"></p>
+    <div class="foot-meta">
+      <span>© 2026 Rahul P S · Kerala / Bengaluru, India</span>
+      <span>Backend &amp; voice AI at Cheeko AI · Experiential tech at <a href="https://craftech360.com" target="_blank" rel="noopener">craftech360.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll reveals */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(io && !reduced) io.observe(el); else el.classList.add("in");
+  });
+
+  /* copy email */
+  var copyBtn = document.getElementById("copyBtn"), copyMsg = document.getElementById("copyMsg");
+  copyBtn.addEventListener("click", function(){
+    var email = "rahulps995@gmail.com";
+    function done(){ copyMsg.textContent = "Copied — " + email; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, function(){ copyMsg.textContent = email; });
+    } else { copyMsg.textContent = email; }
+  });
+
+  /* waveform */
+  var canvas = document.getElementById("wave"), ctx = canvas.getContext("2d");
+  var statusEl = document.getElementById("voiceStatus");
+  var stageEls = Array.prototype.slice.call(document.querySelectorAll(".stage"));
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    var r = canvas.getBoundingClientRect();
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize(); window.addEventListener("resize", resize);
+
+  var mode = "idle";            // idle | listening | thinking | speaking | mic
+  var energy = 0.34;            // current amplitude 0..1
+  var targetEnergy = 0.34;
+  var pointerX = -1, pointerBoost = 0;
+  var analyser = null, micStream = null, freqData = null;
+  var t0 = performance.now();
+
+  canvas.addEventListener("pointermove", function(e){
+    var r = canvas.getBoundingClientRect();
+    pointerX = (e.clientX - r.left) / r.width;
+    pointerBoost = 1;
+  });
+  canvas.addEventListener("pointerleave", function(){ pointerX = -1; });
+
+  function setStages(active){
+    stageEls.forEach(function(el, i){
+      el.classList.toggle("on", i === active);
+      el.classList.toggle("done", active > -1 && i < active);
+    });
+  }
+  function setStatus(text){ statusEl.textContent = text; }
+
+  function draw(now){
+    var t = (now - t0) / 1000;
+    pointerBoost *= 0.96;
+    if(mode === "mic" && analyser){
+      analyser.getByteFrequencyData(freqData);
+      var sum = 0; for(var k = 0; k < freqData.length; k++) sum += freqData[k];
+      targetEnergy = Math.min(1, 0.08 + (sum / freqData.length) / 90);
+    }
+    energy += (targetEnergy - energy) * 0.08;
+
+    ctx.clearRect(0, 0, W, H);
+    var bars = Math.max(28, Math.floor(W / 14));
+    var gap = W / bars, bw = Math.max(3, gap * 0.52), mid = H / 2;
+    for(var i = 0; i < bars; i++){
+      var x = i / (bars - 1);
+      var v;
+      if(mode === "mic" && analyser){
+        var idx = Math.floor(Math.pow(x, 1.4) * (freqData.length - 1));
+        v = 0.05 + (freqData[idx] / 255) * 0.95;
+      } else {
+        var wave = Math.sin(t * 2.1 + x * 9) * 0.5 + Math.sin(t * 3.7 + x * 17) * 0.3 + Math.sin(t * 1.3 + x * 4) * 0.2;
+        var envelope = Math.sin(x * Math.PI);                 // taper at edges
+        var near = pointerX >= 0 ? Math.exp(-Math.pow((x - pointerX) * 3.2, 2)) * pointerBoost : 0;
+        v = Math.abs(wave) * envelope * energy + near * 0.55 + 0.035;
+        if(mode === "thinking") v = 0.06 + Math.abs(Math.sin(t * 4 + x * 22)) * 0.16 * envelope;
+      }
+      v = Math.min(1, v);
+      var h = Math.max(4, v * (H - 18));
+      var grad = ctx.createLinearGradient(0, mid - h/2, 0, mid + h/2);
+      grad.addColorStop(0, "#c6f16d"); grad.addColorStop(0.5, "#5eead4"); grad.addColorStop(1, "#2dd4bf");
+      ctx.fillStyle = grad;
+      var bx = i * gap + (gap - bw) / 2;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(bx, mid - h/2, bw, h, bw/2);
+      else ctx.rect(bx, mid - h/2, bw, h);
+      ctx.fill();
+    }
+    if(!reduced || ++drawFrames < 50) requestAnimationFrame(draw);
+  }
+  var drawFrames = 0;
+  function wake(){ if(reduced){ drawFrames = 0; requestAnimationFrame(draw); } }
+  if(reduced){ targetEnergy = 0.3; energy = 0.3; }
+  requestAnimationFrame(draw);
+
+  /* simulate a conversation turn */
+  var simBtn = document.getElementById("simulateBtn"), simTimers = [];
+  simBtn.addEventListener("click", function(){
+    if(mode === "mic") stopMic();
+    simTimers.forEach(clearTimeout); simTimers = []; wake();
+    simBtn.disabled = true;
+    var steps = [
+      {stage:0, mode:"listening", energy:0.85, text:"listening · capturing your voice",  ms:1500},
+      {stage:1, mode:"listening", energy:0.6,  text:"transcribing · speech → text, streaming", ms:1300},
+      {stage:2, mode:"thinking",  energy:0.2,  text:"reasoning · deciding what to say", ms:1400},
+      {stage:3, mode:"speaking",  energy:0.8,  text:"speaking · text → speech, streaming", ms:1500},
+      {stage:4, mode:"speaking",  energy:0.65, text:"transport · LiveKit carries it back to you", ms:1500}
+    ];
+    var delay = 0;
+    steps.forEach(function(s){
+      simTimers.push(setTimeout(function(){
+        mode = s.mode; targetEnergy = s.energy; setStages(s.stage); setStatus(s.text);
+      }, delay));
+      delay += s.ms;
+    });
+    simTimers.push(setTimeout(function(){
+      mode = "idle"; targetEnergy = 0.34; setStages(-1);
+      setStatus("turn complete · that round trip is the product");
+      simBtn.disabled = false;
+    }, delay));
+  });
+
+  /* optional microphone */
+  var micBtn = document.getElementById("micBtn"), micLabel = document.getElementById("micLabel"),
+      micNote = document.getElementById("micNote"), audioCtx = null;
+  function stopMic(){
+    if(micStream) micStream.getTracks().forEach(function(tr){ tr.stop(); });
+    micStream = null; analyser = null;
+    if(audioCtx) audioCtx.close().catch(function(){});
+    audioCtx = null;
+    mode = "idle"; targetEnergy = 0.34; setStages(-1);
+    micLabel.textContent = "Try it with your voice";
+    setStatus("idle · waiting for a voice");
+  }
+  micBtn.addEventListener("click", function(){
+    if(mode === "mic"){ stopMic(); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      micNote.textContent = "Microphone isn't available in this browser — the simulation above shows the same pipeline.";
+      return;
+    }
+    simTimers.forEach(clearTimeout); simBtn.disabled = false;
+    micLabel.textContent = "Listening… tap to stop";
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      micStream = stream;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.72;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser);
+      mode = "mic"; setStages(0); wake();
+      setStatus("live · that's your voice in the capture stage");
+      micNote.textContent = "Your voice is visualised locally only — nothing is recorded or sent anywhere. Tap again to stop.";
+    }).catch(function(){
+      micLabel.textContent = "Try it with your voice";
+      micNote.textContent = "No microphone access — no problem. The simulation above walks the same pipeline.";
+      setStatus("idle · waiting for a voice");
+    });
+  });
+})();
+</script>
+</body>
+</html>
