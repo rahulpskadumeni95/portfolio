@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Rahul P S — backend and voice-AI engineer building realtime voice agents at Cheeko AI, and experiential technology at Craftech 360.">
+<meta name="description" content="Rahul P S — backend and voice-AI engineer building realtime voice agents for Cheeko AI, a product of Altio (altio.me), and experiential technology at Craftech 360.">
 <link rel="icon" href="data:,">
 <title>Rahul P S — Backend &amp; Voice AI Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,6 +24,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",sy
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
 ::selection{background:var(--lime);color:#0a0e0d}
 a{color:inherit}
+.pitch a,.lede a,.work p a,.t-item p a,.card p a{color:var(--mint);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(94,234,212,.45)}
+.pitch a:hover,.lede a:hover,.work p a:hover,.t-item p a:hover,.card p a:hover{text-decoration-color:var(--mint)}
+.eyebrow a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.work .role a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.kicker a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.01em}
 .mono{font-family:"IBM Plex Mono",monospace}
@@ -190,9 +195,9 @@ footer .lede{max-width:560px;margin:20px auto 0}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow"><span class="dot"></span> Currently building realtime voice agents at Cheeko AI</span>
+    <span class="eyebrow"><span class="dot"></span><span>Currently building realtime voice agents for Cheeko AI, a product of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a></span></span>
     <h1>Rahul P S<span class="thin">backend &amp; voice-AI engineer</span></h1>
-    <p class="pitch">I build the backend that lets software <strong>listen, reason, and speak back</strong> — realtime voice agents at Cheeko AI, engineered so a conversation feels like a conversation, not a loading spinner.</p>
+    <p class="pitch">I build the backend that lets software <strong>listen, reason, and speak back</strong> — realtime voice agents for Cheeko AI, a product of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a>, engineered so a conversation feels like a conversation, not a loading spinner.</p>
     <div class="hero-meta">
       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Kerala / Bengaluru, India</span>
       <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>LiveKit · Speech-to-text · Text-to-speech</span>
@@ -235,9 +240,9 @@ footer .lede{max-width:560px;margin:20px auto 0}
 <section id="cheeko">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="kicker">Main focus — Cheeko AI / Altio</p>
+      <p class="kicker">Main focus — Cheeko AI, a product of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a></p>
       <h2>Realtime voice agents, from the backend out</h2>
-      <p class="lede">At Cheeko AI I work on the backend behind realtime voice agents — the unglamorous, decisive layer between a person speaking and an agent answering. Every hop in that chain is a place where latency, reliability, and naturalness are won or lost.</p>
+      <p class="lede">I work on the backend behind realtime voice agents for Cheeko AI — one of the products of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a> (altio.me) — the unglamorous, decisive layer between a person speaking and an agent answering. Every hop in that chain is a place where latency, reliability, and naturalness are won or lost.</p>
     </div>
 
     <div class="pipe reveal" aria-label="Voice pipeline stages">
@@ -251,7 +256,7 @@ footer .lede{max-width:560px;margin:20px auto 0}
     <div class="cols">
       <article class="card reveal">
         <h3>Voice pipeline engineering</h3>
-        <p>My day-to-day at Cheeko AI is voice-AI development spanning LiveKit and speech-to-text / text-to-speech integration — wiring the stages above into agents that hold a real conversation.</p>
+        <p>My day-to-day on Cheeko AI, a product of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a>, is voice-AI development spanning LiveKit and speech-to-text / text-to-speech integration — wiring the stages above into agents that hold a real conversation.</p>
         <ul>
           <li><div>Realtime voice agents <span>— backend services behind live, spoken interactions</span></div></li>
           <li><div>LiveKit integration <span>— realtime audio transport for agent sessions</span></div></li>
@@ -323,14 +328,29 @@ footer .lede{max-width:560px;margin:20px auto 0}
     <div class="work-list">
       <article class="work feature reveal">
         <div>
-          <p class="role">CHEEKO AI / ALTIO — BACKEND &amp; VOICE AI</p>
+          <p class="role">CHEEKO AI, A PRODUCT OF <a href="https://altio.me" target="_blank" rel="noopener">ALTIO</a> — BACKEND &amp; VOICE AI</p>
           <h3>The voice-agent backend</h3>
-          <p>The core of my current work: backend software for realtime voice agents at Cheeko AI, spanning LiveKit transport and speech-to-text / text-to-speech integration. It's the layer that decides whether talking to an AI feels like a phone call or a form submission.</p>
+          <p>The core of my current work: backend software for realtime voice agents for Cheeko AI, one of the products of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a> (altio.me), spanning LiveKit transport and speech-to-text / text-to-speech integration. It's the layer that decides whether talking to an AI feels like a phone call or a form submission.</p>
           <p>Alongside feature work, I run daily repo-health passes and ship through a pull-request workflow — the maintenance discipline that keeps a fast-moving voice product reliable.</p>
         </div>
         <aside>
           <h4>In the stack</h4>
           <ul><li>LiveKit realtime audio</li><li>Streaming STT &amp; TTS</li><li>Supabase</li><li>GitHub · CodeRabbit · ClickUp</li></ul>
+        </aside>
+      </article>
+
+      <article class="work reveal">
+        <div>
+          <p class="role">CAPSOUL — BEFORE CHEEKO AI</p>
+          <h3>Capsoul — product work before Cheeko AI</h3>
+          <p>Before Cheeko AI, I worked on Capsoul. It is part of the product work in my journey prior to my current focus on the backend behind realtime voice agents.</p>
+        </div>
+        <aside>
+          <h4>In the journey</h4>
+          <ul>
+            <li>Project before Cheeko AI</li>
+            <li>Product work</li>
+          </ul>
         </aside>
       </article>
 
@@ -414,10 +434,15 @@ footer .lede{max-width:560px;margin:20px auto 0}
         <div><h3>Software that meets the physical world</h3>
         <p>Through Craftech 360, my experiential-tech company, the work moved into large corporate events: QR entry systems, interactive games, touchscreen and kinetic installations, AI photobooths — live, in front of crowds.</p></div>
       </div>
+      <div class="t-item">
+        <span class="t-when mono">Before Cheeko AI</span>
+        <div><h3>Capsoul — product work before Cheeko AI</h3>
+        <p>Before Cheeko AI, I worked on Capsoul — a project that forms part of my product work prior to realtime voice agents.</p></div>
+      </div>
       <div class="t-item now">
         <span class="t-when mono">Now</span>
-        <div><h3>Cheeko AI — realtime voice agents</h3>
-        <p>Backend and voice-AI engineering at Cheeko AI / Altio: LiveKit transport, streaming speech-to-text and text-to-speech, and the repo-health discipline that keeps it all reliable.</p></div>
+        <div><h3>Cheeko AI, a product of Altio — realtime voice agents</h3>
+        <p>Backend and voice-AI engineering for Cheeko AI, one of the products of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a> (altio.me): LiveKit transport, streaming speech-to-text and text-to-speech, and the repo-health discipline that keeps it all reliable.</p></div>
       </div>
     </div>
   </div>
@@ -466,7 +491,7 @@ footer .lede{max-width:560px;margin:20px auto 0}
     <p id="copyMsg" role="status"></p>
     <div class="foot-meta">
       <span>© 2026 Rahul P S · Kerala / Bengaluru, India</span>
-      <span>Backend &amp; voice AI at Cheeko AI · Experiential tech at <a href="https://craftech360.com" target="_blank" rel="noopener">craftech360.com</a></span>
+      <span>Backend &amp; voice AI on Cheeko AI, a product of <a href="https://altio.me" target="_blank" rel="noopener">Altio</a> · Experiential tech at <a href="https://craftech360.com" target="_blank" rel="noopener">craftech360.com</a></span>
     </div>
   </div>
 </footer>
